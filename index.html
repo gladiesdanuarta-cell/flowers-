@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bloomé Flowers</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff8fa;
+            color: #4a3b40;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #c56b82;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #4a3b40;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #c56b82;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            background: linear-gradient(135deg, #fff1f5, #fffaf8);
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 55px;
+            color: #9f5268;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #c56b82;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #9f5268;
+            transform: translateY(-3px);
+        }
+
+        .flower {
+            font-size: 180px;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Produk */
+        .products {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 35px;
+            color: #9f5268;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            margin-bottom: 40px;
+            color: #777;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card .icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #9f5268;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        /* About */
+        .about {
+            padding: 70px 8%;
+            background: #fff0f4;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #9f5268;
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #4a3b40;
+            color: white;
+        }
+
+        /* WhatsApp */
+        .wa {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+
+        .wa:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                text-align: center;
+                flex-direction: column;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .flower {
+                font-size: 120px;
+                margin-top: 30px;
+            }
+
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">🌷 Bloomé</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#produk">Flowers</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <h1>Flowers for Every Moment</h1>
+
+            <p>
+                Hadirkan keindahan bunga untuk orang-orang
+                tersayang. Kami menyediakan rangkaian bunga
+                yang elegan, fresh, dan dibuat dengan penuh cinta.
+            </p>
+
+            <a class="button"
+               href="https://wa.me/6281234567890?text=Halo%20Bloom%C3%A9%20Flowers,%20saya%20ingin%20memesan%20bunga."
+               target="_blank">
+                💬 Pesan Sekarang
+            </a>
+        </div>
+
+        <div class="flower">
+            🌸
+        </div>
+
+    </section>
+
+
+    <!-- Produk -->
+    <section class="products" id="produk">
+
+        <h2>Our Flowers</h2>
+
+        <p class="subtitle">
+            Pilihan bunga cantik untuk setiap kesempatan
+        </p>
+
+        <div class="card-container">
+
+            <div class="card">
+                <div class="icon">🌹</div>
+                <h3>Rose Bouquet</h3>
+                <p>
+                    Rangkaian mawar cantik yang cocok
+                    untuk memberikan kesan romantis dan elegan.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌷</div>
+                <h3>Tulip Bouquet</h3>
+                <p>
+                    Bunga tulip dengan tampilan sederhana,
+                    modern, dan penuh keindahan.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌻</div>
+                <h3>Sunflower</h3>
+                <p>
+                    Bunga matahari yang cerah untuk memberikan
+                    suasana hangat dan penuh kebahagiaan.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2>About Bloomé</h2>
+
+        <p>
+            Bloomé Flowers adalah toko bunga yang menghadirkan
+            berbagai rangkaian bunga dengan desain modern dan
+            elegan. Setiap rangkaian dibuat untuk menyampaikan
+            perasaan melalui keindahan bunga.
+        </p>
+
+    </section>
+
+
+    <!-- WhatsApp -->
+    <a class="wa"
+       href="https://wa.me/6281234567890"
+       target="_blank"
+       title="Chat WhatsApp">
+        💬
+    </a>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Bloomé Flowers | Made with 🌸</p>
+    </footer>
+
+</body>
+</html>
